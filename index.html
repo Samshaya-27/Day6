@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Element Clash — Rock Paper Scissors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=DM+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true">
+    <span class="orb orb-one"></span>
+    <span class="orb orb-two"></span>
+  </div>
+
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">⚔</span>
+        <div>
+          <p>THE ARENA OF</p>
+          <h1>Element Clash</h1>
+        </div>
+      </div>
+      <button class="sound-button" id="soundButton" type="button" aria-label="Mute sound" title="Toggle sound">
+        <span id="soundIcon">♪</span>
+      </button>
+    </header>
+
+    <section class="scoreboard" aria-label="Scoreboard">
+      <article class="fighter-card player-card">
+        <span class="role">YOU</span>
+        <strong id="playerScore">0</strong>
+      </article>
+
+      <div class="round-display">
+        <span>ROUND</span>
+        <strong id="roundNumber">1</strong>
+      </div>
+
+      <article class="fighter-card enemy-card">
+        <span class="role">RIVAL</span>
+        <strong id="computerScore">0</strong>
+      </article>
+    </section>
+
+    <section class="battlefield" aria-label="Battle area">
+      <div class="combatant player-side">
+        <div class="choice-orbit">
+          <span class="choice-glow"></span>
+          <span class="choice-icon" id="playerChoice">✦</span>
+        </div>
+        <p>YOUR FATE</p>
+      </div>
+
+      <div class="versus">
+        <span>V</span>
+        <span>S</span>
+      </div>
+
+      <div class="combatant enemy-side">
+        <div class="choice-orbit">
+          <span class="choice-glow"></span>
+          <span class="choice-icon" id="computerChoice">✦</span>
+        </div>
+        <p>RIVAL'S FATE</p>
+      </div>
+
+      <div class="result-banner" id="resultBanner" aria-live="polite">
+        <span id="resultEyebrow">CHOOSE YOUR WEAPON</span>
+        <strong id="resultText">The arena awaits</strong>
+      </div>
+    </section>
+
+    <section class="camera-panel" aria-label="Camera gesture play">
+      <div class="camera-stage">
+        <video id="cameraVideo" playsinline muted></video>
+        <canvas id="cameraCanvas"></canvas>
+        <div class="camera-status" id="cameraStatus">
+          <span class="status-dot"></span>
+          <span id="cameraStatusText">CAMERA OFF</span>
+        </div>
+      </div>
+      <div class="camera-controls">
+        <button id="cameraButton" class="camera-button" type="button">ENABLE CAMERA</button>
+        <div class="gesture-readout">
+          <span>DETECTED</span>
+          <strong id="gestureText">—</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="weapon-panel" aria-label="Choose a weapon">
+      <p class="panel-label">SELECT YOUR ELEMENT</p>
+      <div class="weapon-list">
+        <button class="weapon weapon-rock" type="button" data-choice="rock">
+          <span class="weapon-icon">◆</span>
+          <span class="weapon-name">ROCK</span>
+          <small>EARTH</small>
+        </button>
+        <button class="weapon weapon-paper" type="button" data-choice="paper">
+          <span class="weapon-icon">▰</span>
+          <span class="weapon-name">PAPER</span>
+          <small>SPIRIT</small>
+        </button>
+        <button class="weapon weapon-scissors" type="button" data-choice="scissors">
+          <span class="weapon-icon">✂</span>
+          <span class="weapon-name">SCISSORS</span>
+          <small>STEEL</small>
+        </button>
+      </div>
+    </section>
+
+    <button class="reset-button" id="resetButton" type="button">RESET THE ARENA ↻</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
